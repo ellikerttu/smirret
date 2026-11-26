@@ -9,7 +9,7 @@
 #include <task.h>
 
 #include "tkjhat/sdk.h"
-
+//sessio 2 ja 1 käytettyjä funktioita
 // Default stack size for the tasks. It can be reduced to 1024 if task is not using lot of memory.
 #define DEFAULT_STACK_SIZE 2048
 
@@ -47,7 +47,7 @@ static void btn_fxn(uint gpio, uint32_t eventMask) {
         if(väli_laskuri == 3){
             morseviesti [merkki_laskuri] = '\n';
             merkki_laskuri += 1;
-            printf("koko morsekoodiviesti: %s \n", morseviesti);
+            printf(" %s \n", morseviesti);
             // printf("\n");
             // Kysyttiin tekoälyltä apua merkkijonon tyhjentämiseen /*Parametrit:
             //s: Osoitin siihen muistialueeseen, jota halutaan muuttaa.
@@ -65,18 +65,15 @@ static void btn_fxn(uint gpio, uint32_t eventMask) {
         }
     }
     printf("%c", morseviesti[merkki_laskuri]);
-        //printf("merkkilaskuri: %d, morseviesti[merkki_laskuri] = %c, väli_laskuri: %d \n", merkki_laskuri, morseviesti[merkki_laskuri], väli_laskuri);
 
 
 
     // Viimeksi kirjoitettu merkki on indeksissä merkki_laskuri - 1
     if(merkki_laskuri > 0) {
         printf("%c", morseviesti[merkki_laskuri - 1]);
-                //printf("merkkilaskuri: %d, viimeisin merkki = %c, väli_laskuri: %d \n", merkki_laskuri, morseviesti[merkki_laskuri - 1], väli_laskuri);
 
 
     }
-    //printf("koko morsekoodiviesti: %s \n", morseviesti);
 }
 static void imu_task(void *pvParameters)
 {
@@ -97,7 +94,6 @@ static void imu_task(void *pvParameters)
         if (ICM42670_read_sensor_data(&ax, &ay, &az, &gx, &gy, &gz, &t) == 0)
         {
 
-            // printf("Accel: X=%f, Y=%f, Z=%f\n", ax, ay, az);
         }
         else
         {
