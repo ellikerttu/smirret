@@ -1,3 +1,4 @@
+//Jaetaan pisteet: Elli 2pistettä, Hanna 2pistettä ja Janika 2pistettä.
 
 #include <stdio.h>
 #include <string.h>
@@ -19,31 +20,41 @@ enum state
     IDLE = 1
 };
 enum state programState = IDLE;
+
+//Globaalit muuttujat kiihtyvyys- ja gyroskooppidatalle
 float ax, ay, az, gx, gy, gz, t;
+
+// Muuttujat morsekoodin rakentamiseen ja puskurointiin
 int väli_laskuri = 0;
 uint32_t BUFFER_SIZE = 270;
 char morseviesti[500];
 int merkki_laskuri = 0;
 /**/
 
+// Painikkeiden keskeytyskäsittelijä . Muodostaa morsekoodia laitteen asennon ja painallusten perusteella.
+ 
 static void btn_fxn(uint gpio, uint32_t eventMask) {
     if(gpio == BUTTON1) {
+        // BUTTON1: Lisää viivan tai pisteen laitteen kallistusasennon mukaan
         if (-0.15 < ay && ay < 0.15){
+            // Kun y-akselin kiihtyvyys on lähellä nollaa, laite on asennossa, joka tulkitaan viivaksi
             morseviesti [merkki_laskuri] = '-';
             väli_laskuri = 0;
             merkki_laskuri += 1; 
             
         }
         else if (-0.15 < az && az < 0.15){
+            // Kun z-akselin kiihtyvyys on lähellä nollaa, asento tulkitaan pisteeksi
             morseviesti [merkki_laskuri] = '.';
             väli_laskuri = 0;
             merkki_laskuri += 1;
         }
 
     }
-
+    // BUTTON2: Lisää välilyönnin merkkien väliin tai lähettää koko viestin
     if(gpio == BUTTON2){
         väli_laskuri += 1;
+        // Kolme peräkkäistä välilyöntipainallusta päättää ja tulostaa koko viestin
         if(väli_laskuri == 3){
             morseviesti [merkki_laskuri] = '\n';
             merkki_laskuri += 1;
@@ -75,6 +86,8 @@ static void btn_fxn(uint gpio, uint32_t eventMask) {
 
     }
 }
+
+//FreeRTOS-tehtävä IMU-liikeanturin alustamiseen ja lukemiseen.
 static void imu_task(void *pvParameters)
 {
     (void)pvParameters;
@@ -90,6 +103,7 @@ static void imu_task(void *pvParameters)
         printf("Failed to initialize ICM-42670P.\n");
     }
 
+    // Luetaan anturidataa jatkuvasti 500 ms välein
     while (1){
         if (ICM42670_read_sensor_data(&ax, &ay, &az, &gx, &gy, &gz, &t) == 0)
         {
@@ -103,10 +117,11 @@ static void imu_task(void *pvParameters)
     }
 }
 
+//FreeRTOS-tehtävä USB-sarjayhteyden tilan seuraamiseen.
 static void print_task(void *arg){
     (void)arg;
 
-    // Wait till someone is listening
+    // Odotetaan, kunnes työaseman sarjamonitori yhdistää laitteeseen
     while (!stdio_usb_connected())
     {
         sleep_ms(10);
