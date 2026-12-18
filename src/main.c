@@ -49,54 +49,7 @@ static void btn_fxn(uint gpio, uint32_t eventMask)
         btn2_flag = true;
     }
 }
-/* if(gpio == BUTTON1) {
-    // BUTTON1: Lisää viivan tai pisteen laitteen kallistusasennon mukaan
-    if (-0.15 < ay && ay < 0.15){
-        // Kun y-akselin kiihtyvyys on lähellä nollaa, laite on asennossa, joka tulkitaan viivaksi
-        morseviesti [merkki_laskuri] = '-';
-        väli_laskuri = 0;
-        merkki_laskuri += 1;
 
-    }
-    else if (-0.15 < az && az < 0.15){
-        // Kun z-akselin kiihtyvyys on lähellä nollaa, asento tulkitaan pisteeksi
-        morseviesti [merkki_laskuri] = '.';
-        väli_laskuri = 0;
-        merkki_laskuri += 1;
-    }
-
-}
-// BUTTON2: Lisää välilyönnin merkkien väliin tai lähettää koko viestin
-if(gpio == BUTTON2){
-    väli_laskuri += 1;
-    // Kolme peräkkäistä välilyöntipainallusta päättää ja tulostaa koko viestin
-    if(väli_laskuri == 3){
-        morseviesti [merkki_laskuri] = '\n';
-        merkki_laskuri += 1;
-        printf(" %s \n", morseviesti);
-        // printf("\n");
-        // Kysyttiin tekoälyltä apua merkkijonon tyhjentämiseen /*Parametrit:
-        //s: Osoitin siihen muistialueeseen, jota halutaan muuttaa.
-        //c: Arvo, jolla muisti täytetään (annetaan int-muodossa, mutta se muunnetaan sisäisesti tavuksi eli se voi olla välillä 0–255).
-        //n: Kuinka monta tavua muistialueesta täytetään.
-        memset(morseviesti, 0, sizeof(morseviesti));
-        merkki_laskuri = 0;
-        väli_laskuri = 0;
-        return;
-    }
-    else{
-        morseviesti [merkki_laskuri] = ' ';
-        merkki_laskuri += 1;
-
-    }
-}
-printf("%c", morseviesti[merkki_laskuri]); */
-
-// Viimeksi kirjoitettu merkki on indeksissä merkki_laskuri - 1
-// if(merkki_laskuri > 0) {
-//  printf("%c", morseviesti[merkki_laskuri - 1]);
-
-//*/FreeRTOS-tehtävä IMU-liikeanturin alustamiseen ja lukemiseen.
 static void imu_task(void *pvParameters)
 {
     (void)pvParameters;
